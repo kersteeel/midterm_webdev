@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Brainrot Hub</title>
+  <link rel="stylesheet" href="../src/css/style.css">
+
+  <style>
+    .form-container {
+      width: 100%;
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: transparent;
+      border-radius: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #000;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      background-color: #fff;
+      color: #000;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      border-color: #f5b342;
+    }
+
+    .password-container {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .password-container input {
+      width: 100%;
+      padding-right: 35px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #444;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: #f5b342;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #f5b342;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #f7c85b;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Login</h2>
+    <form onsubmit="loginUser(event)">
+      <input type="text" placeholder="Username" id="login-username" required>
+
+      <div class="password-container">
+        <input type="password" placeholder="Password" id="login-password" required>
+        <span class="toggle-password" onclick="togglePassword()">&#128065;</span>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>Don’t have an account? <a href="signup.html">Sign up</a></p>
+  </div>
+
+  <script>
+    // 👁️ Password toggle
+    function togglePassword() {
+      const input = document.getElementById("login-password");
+      const icon = document.querySelector(".toggle-password");
+
+      if (input.type === "password") {
+        input.type = "text";
+        icon.style.textDecoration = "none";
+      } else {
+        input.type = "password";
+        icon.style.textDecoration = "line-through";
+      }
+    }
+
+    // 🔐 Login validation
+    function loginUser(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value.trim();
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+      const user = users.find(u => u.username === username && u.password === password);
+
+      if (!user) {
+        alert("❌ Invalid username or password!");
+        return;
+      }
+
+      localStorage.setItem("currentUser", JSON.stringify(user));
+      alert(`Welcome back, ${user.username}!`);
+      window.location.href = "feed.html";
+    }
+  </script>
+</body>
+</html>

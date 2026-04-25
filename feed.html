@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Main Feed - Brainrot Hub</title>
+  <link rel="stylesheet" href="../src/css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #f5b342;
+      color: #000;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    nav a {
+      color: #000;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    .create-post, .post {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .create-post textarea {
+      width: 100%;
+      height: 70px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 0.95rem;
+      resize: none;
+      font-family: inherit;
+    }
+
+    .create-post button {
+      background-color: #f5b342;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #000;
+      margin-top: 8px;
+    }
+
+    .create-post button:hover {
+      background-color: #f7c85b;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-header img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f5b342;
+    }
+
+    .post h4 { margin: 0; }
+
+    .post-time {
+      font-size: 0.8rem;
+      color: gray;
+    }
+
+    .post p {
+      margin: 10px 0;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      cursor: pointer;
+      user-select: none;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .comments {
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    .comment {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      background-color: #fafafa;
+      border-radius: 6px;
+    }
+
+    .add-comment {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .add-comment input {
+      flex: 1;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .add-comment button {
+      background-color: #f5b342;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-comment button:hover {
+      background-color: #f7c85b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Brainrot Hub Feed</h2>
+    <nav>
+      <a href="profile.html">Profile</a> | 
+      <a href="login.html" onclick="logoutUser()">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Post creation -->
+    <div class="create-post">
+      <textarea id="newPostText" placeholder="What's on your mind?"></textarea>
+      <button id="createPostBtn">Post</button>
+    </div>
+
+    <!-- Feed container -->
+    <div id="feedContainer"></div>
+  </main>
+
+  <script src="../src/js/main.js"></script>
+</body>
+</html>

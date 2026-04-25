@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Brainrot Hub</title>
+  <link rel="stylesheet" href="../src/css/style.css">
+
+  <style>
+    .form-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 25px;
+      background: transparent;
+      border-radius: 10px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #000;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      background-color: #fff;
+      color: #000;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #f5b342;
+    }
+
+    .password-container {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    .password-container input {
+      padding-right: 35px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #444;
+      user-select: none;
+    }
+
+    .toggle-password:hover {
+      color: #f5b342;
+    }
+
+    .gender-group {
+      margin-top: 15px;
+    }
+
+    .gender-label {
+      display: block;
+      margin-top: 5px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #f5b342;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #f7c85b;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Create Your Account</h2>
+    <form onsubmit="signupUser(event)">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="text" id="signup-username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+
+      <label for="birthday">Birthday:</label>
+      <input type="date" id="birthday" required>
+
+      <div class="gender-group">
+        <label>Gender:</label>
+        <label class="gender-label">
+          <input type="radio" name="gender" value="Male" required> Male
+        </label>
+        <label class="gender-label">
+          <input type="radio" name="gender" value="Female" required> Female
+        </label>
+        <label class="gender-label">
+          <input type="radio" name="gender" value="Other" required> Other
+        </label>
+      </div>
+
+      <div class="password-container">
+        <input type="password" id="signup-password" placeholder="Password" required>
+        <span class="toggle-password" onclick="togglePassword('signup-password', this)">&#128065;</span>
+      </div>
+
+      <div class="password-container">
+        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+        <span class="toggle-password" onclick="togglePassword('confirm-password', this)">&#128065;</span>
+      </div>
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    // 👁️ Toggle show/hide password
+    function togglePassword(inputId, icon) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.style.textDecoration = "none";
+      } else {
+        input.type = "password";
+        icon.style.textDecoration = "line-through";
+      }
+    }
+
+    // 🧠 Handle Signup
+    function signupUser(event) {
+      event.preventDefault();
+
+      const fullname = document.getElementById("fullname").value.trim();
+      const username = document.getElementById("signup-username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const birthday = document.getElementById("birthday").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const password = document.getElementById("signup-password").value.trim();
+      const confirmPassword = document.getElementById("confirm-password").value.trim();
+
+      if (!fullname || !username || !email || !birthday || !gender || !password || !confirmPassword) {
+        alert("Please fill out all fields!");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users")) || [];
+
+      if (users.some(u => u.username === username)) {
+        alert("That username is already taken!");
+        return;
+      }
+
+      const newUser = {
+        fullname,
+        username,
+        email,
+        birthday,
+        gender,
+        password,
+        profilePic: "../assets/img/defaultpfp.jpg"
+      };
+
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("✅ Signup successful! You can now log in.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
